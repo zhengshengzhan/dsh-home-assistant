@@ -1,0 +1,18 @@
+{
+  "name":"@local/dsh-home-assistant-portable",
+  "version":"1.0.3",
+  "private":true,
+  "license":"MIT",
+  "author":"zhengshengzhan",
+  "repository":{"type":"git","url":"https://github.com/zhengshengzhan/dsh-home-assistant.git"},
+  "homepage":"https://github.com/zhengshengzhan/dsh-home-assistant#readme",
+  "bugs":{"url":"https://github.com/zhengshengzhan/dsh-home-assistant/issues"},
+  "type":"module",
+  "description":"Cross-platform Home Assistant LAN manager with secure credentials and password SSH",
+  "engines":{"node":">=22","dsh":">=0.3.0-rc.2 <0.4.0"},
+  "exports":{".":"./bundle.js","./client":"./client.js","./locale/*.json":"./locale/*.json","./icon":"./icon.svg"},
+  "files":["index.js","bundle.js","connection-service.js","manager.js","ha-client.js","ssh.js","password-ssh.js","docker.js","runtime.js","runtime-anchor.js","client.js","cordis.patch.yml","locale/*.json","icon.svg","README.md","macOS-使用说明.md","docs"],
+  "scripts":{"test":"node --test --test-isolation=none test/*.test.js"},
+  "dependencies":{"ssh2":"^1.17.0"},
+  "dsh":{"bundle":{"patch":"./cordis.patch.yml"},"client":{"platform":"web","immediately":true,"inject":["@deepseek-ai/dsh-client-ui-sidebar","@deepseek-ai/dsh-client-locale","@deepseek-ai/dsh-client-ui-layout","@deepseek-ai/dsh-api-remotes"]}}
+}
